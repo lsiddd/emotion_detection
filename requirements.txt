@@ -16,3 +16,6 @@ tensorflow>=2.13.0
 # Dependências adicionais
 numpy>=1.24.0
 pillow>=10.0.0
+
+# Audio
+pygame>=2.5.0

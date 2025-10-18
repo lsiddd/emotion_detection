@@ -29,6 +29,7 @@ from game_state import (
     handle_loading_state,
 )
 from utils import toast, desenhar_toasts
+import audio
 
 def main():
     """Main function for the Emotion Detection game."""
@@ -49,6 +50,10 @@ def main():
     print("Carregando modelo YOLO...")
     model_objetos = YOLO('yolov8n.pt')
     print("Modelo carregado!")
+
+    # Inicialização do sistema de áudio
+    audio.inicializar_audio()
+    audio.gerar_som_sucesso()
 
     # Inicialização dos sistemas
     sistema_desafios = SistemaDesafios()
@@ -166,6 +171,9 @@ def main():
             tempo_transicao = tempo_atual + 5
             toast("Parabens! Desafio completo!")
 
+            # Tocar som de sucesso
+            audio.tocar_som_sucesso()
+
         desenhar_topbar(frame, texto="Demo IA - Escola UFPA", subt="Jogando", fps=fps)
         desenhar_toasts(frame)
         animacao_manager.atualizar_animacoes(frame)
@@ -194,6 +202,8 @@ def main():
             toast("[Q]sair [N]novo [P]pausar")
             print("Ajuda: [Q]=sair [N]=novo desafio [P]=pausar")
 
+    # Finalização
+    audio.finalizar_audio()
     cap.release()
     cv2.destroyAllWindows()
     print("Demo finalizada! Obrigado por usar nossa IA!")
