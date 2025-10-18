@@ -1,0 +1,18 @@
+# Visão Computacional
+opencv-python>=4.8.0
+
+# Detecção de Objetos (YOLO)
+ultralytics>=8.0.0
+
+# Detecção de Emoções
+deepface>=0.0.79
+
+# TensorFlow (Backend para DeepFace)
+# Para macOS com Apple Silicon:
+# tensorflow-macos>=2.13.0
+# Para outros sistemas:
+tensorflow>=2.13.0
+
+# Dependências adicionais
+numpy>=1.24.0
+pillow>=10.0.0
